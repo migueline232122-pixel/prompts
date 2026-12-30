@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Así luce cada skill</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>Todas las skills y sus prompts</title>
 <meta name="claude:search" content="Galería que muestra cómo luce cada skill de edición de video, con muestras que se reproducen en la página y enlaces a videos de YouTube. La persona marca las que le gustan, elige efectos y la página arma un prompt listo para copiar. Fondo blanco con naranja rojizo. También: moodboard de video, catálogo de estilos de edición.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="fuentes.css">
@@ -32,10 +32,21 @@ label,.l{display:block;font-weight:600;margin:18px 0 6px}input,textarea{width:10
 .bar{position:fixed;inset:auto 0 0 0;background:#14110f;color:#fff;z-index:4}.bar .w{display:flex;gap:14px;align-items:center;justify-content:space-between;padding-block:10px}.bar a{color:#14110f;background:var(--ac);text-decoration:none;font-weight:600;padding:11px 18px;border-radius:6px;flex:none}
 @media(max-width:760px){.cab,.ar{grid-template-columns:minmax(0,1fr)}.g{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 12px}.muro{grid-template-columns:repeat(3,minmax(0,1fr))}.muro video:nth-child(n+4){display:none}}
 .top .eq{max-width:none;display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;font-size:15px}.eq a{background:#14110f;color:#fff;text-decoration:none;font-weight:600;padding:12px 16px;border-radius:6px}.eq a:hover{background:#3a302b}
+
+.bar[hidden]{display:none}#todas{padding-block:44px 20px}#todas .bus{margin:22px 0 14px;font-size:18px;padding:14px 16px}#todas .ch{margin-bottom:10px}
+.webs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:20px 0 6px}.webs a{color:inherit;text-decoration:none;font-weight:600;font-size:14.5px}.webs img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:6px;display:block;margin-bottom:6px;background:#14110f}.webs a:hover{text-decoration:underline}
+.cat{padding-top:30px}.cat>p{color:var(--sua);max-width:62ch;margin:6px 0 10px}
+.fi{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.35fr) auto;gap:8px 28px;padding:18px 0;border-top:1px solid var(--lin);align-items:start}
+.fi h4{margin:0 0 4px;font-size:17px;line-height:1.25;overflow-wrap:anywhere}.fi .d{margin:0}.fi .pr{font-size:15.5px;line-height:1.5}.fi .es{display:block;font-size:13.5px;color:var(--sua);margin-top:6px}.fi .es a{color:inherit}
+.fi button{white-space:nowrap}.vacio{padding:26px 0}
+@media(max-width:860px){.fi{grid-template-columns:minmax(0,1fr)}.fi button{width:100%}.webs{grid-template-columns:repeat(2,minmax(0,1fr))}.webs a:nth-child(5){display:none}}
 </style></head><body>
-<header class="top"><div class="w"><h1>Así luce cada skill</h1><p>Debajo de cada skill están sus videos de referencia. Marca los que te gusten y copia el prompt del final: con eso Claude sabe qué estilo quieres.</p><p class="eq"><a href="https://github.com/migueline232122-pixel/kit-ia-gnsys">Instalar las skills</a><a href="https://github.com/migueline232122-pixel/cerebro-obsidian">Abrir el cerebro en Obsidian</a><span>Solo para el equipo: piden entrar a GitHub.</span></p>
+<header class="top"><div class="w"><h1>Todas las skills y sus prompts</h1><p>Busca lo que quieres hacer, copia el prompt y cambia lo que va entre corchetes. Más abajo está la galería de videos, para elegir un estilo viéndolo.</p><p class="eq"><a href="https://github.com/migueline232122-pixel/kit-ia-gnsys">Instalar las skills</a><a href="https://github.com/migueline232122-pixel/cerebro-obsidian">Abrir el cerebro en Obsidian</a><span>Solo para el equipo: piden entrar a GitHub.</span></p>
 <div class="muro" id="muro"></div></div></header>
 <nav aria-label="Estilos"><div class="w" id="nav"></div></nav>
+<div id="todas"><div class="w"><h2>Todas las skills</h2><p class="nota" id="tot"></p>
+<input class="bus" id="bus" type="search" placeholder="¿Qué quieres hacer? Ej.: web, WhatsApp, flyer, gimnasio" aria-label="Buscar una skill">
+<div class="ch" id="cats" role="group" aria-label="Tipo de skill"></div><p class="d" id="avt" role="status" style="min-height:1.5em"></p><div id="lista"></div></div></div>
 <main id="est"></main>
 <div id="pedido"><div class="w"><h2>Tu prompt</h2><div class="ar"><div>
 <div class="l">Referencias elegidas</div><ul id="eleg"></ul>
@@ -48,7 +59,7 @@ label,.l{display:block;font-weight:600;margin:18px 0 6px}input,textarea{width:10
 </div><div><label for="txt" style="margin-top:0">Listo para copiar (puedes editarlo)</label><textarea id="txt"></textarea>
 <div class="ch" style="margin-top:12px"><button class="pri" id="cop">Copiar prompt</button><button id="lim">Empezar de nuevo</button></div><p id="av" role="status" class="d" style="margin-top:8px"></p></div></div></div></div>
 <div class="bar"><div class="w"><span id="cu"></span><a href="#pedido">Ver mi prompt</a></div></div>
-<script src="datos.js"></script><script src="img.js"></script>
+<script src="datos.js"></script><script src="todas.js"></script><script src="img.js"></script>
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const EF=['Cosas lanzadas a cámara','Transiciones impactantes','Golpes de zoom','Cámara rápida y lenta','Texto detrás de la persona','Texto y cifras 3D','Objetos 3D','Cortes al ritmo de la música','Efectos de sonido fuertes','Subtítulos animados'],CL=['Influencer de GNSYS (clips ya hechos)','Mis grabaciones','Sin clips, todo animado'],DU=['15 s','30 s','45 s','60 s'];
@@ -74,7 +85,7 @@ const guarda=()=>{try{localStorage.setItem('refs-estilo',JSON.stringify(s))}catc
 const pinta=()=>{document.querySelectorAll('article').forEach(a=>{const on=s.sel.includes(a.dataset.k),b=a.querySelector('button');a.classList.toggle('sel',on);b.setAttribute('aria-pressed',on);b.textContent=on?'Elegido':'Me gusta este'});
 $('eleg').innerHTML=s.sel.length?s.sel.map((k,i)=>`<li><span><b>${todo[k].c}</b> ${esc(todo[k].t)}${i?'':' (principal)'}</span>${i?`<button data-p="${esc(k)}">Hacer principal</button>`:''}<button data-q="${esc(k)}" aria-label="Quitar ${esc(todo[k].t)}">Quitar</button></li>`).join(''):'<li><span>Todavía no has marcado ninguna.</span></li>';
 $('cli').innerHTML=CL.map((x,i)=>`<button data-c="${i}" aria-pressed="${s.clips===x}">${x}</button>`).join('');$('dur').innerHTML=DU.map(x=>`<button data-d="${x}" aria-pressed="${s.dur===x}">${x}</button>`).join('');$('efe').innerHTML=EF.map((x,i)=>`<button data-e="${i}" aria-pressed="${s.ef.includes(x)}">${x}</button>`).join('');
-$('cu').textContent=s.sel.length?`${s.sel.length} ${s.sel.length>1?'elegidas':'elegida'}`:'Marca las que te gusten';$('txt').value=s.txt??prompt();guarda()};
+document.querySelector('.bar').hidden=!s.sel.length;$('cu').textContent=s.sel.length?`${s.sel.length} ${s.sel.length>1?'elegidas':'elegida'}`:'Marca las que te gusten';$('txt').value=s.txt??prompt();guarda()};
 const cambia=f=>{f();s.txt=null;$('av').textContent='';pinta()};const alt=(l,x)=>l.includes(x)?l.filter(y=>y!==x):[...l,x];
 $('est').addEventListener('click',e=>{const b=e.target.closest('article button');if(b)cambia(()=>s.sel=alt(s.sel,b.closest('article').dataset.k))});
 $('pedido').addEventListener('click',e=>{const d=e.target.closest('button')?.dataset;if(!d)return;if(d.p)cambia(()=>s.sel=[d.p,...s.sel.filter(k=>k!==d.p)]);if(d.q)cambia(()=>s.sel=s.sel.filter(k=>k!==d.q));if(d.c)cambia(()=>s.clips=CL[d.c]);if(d.d)cambia(()=>s.dur=d.d);if(d.e)cambia(()=>s.ef=alt(s.ef,EF[d.e]))});
@@ -84,4 +95,22 @@ $('lim').onclick=()=>{s=base();['tema','marca','no'].forEach(i=>$(i).value=s[i])
 $('cop').onclick=async()=>{try{await navigator.clipboard.writeText($('txt').value);$('av').textContent='Copiado. Pégalo en el chat.'}catch{$('txt').select();$('av').textContent='No se pudo copiar solo. El texto quedó seleccionado: cópialo tú.'}};
 const ini=d=>{let g=d&&d.sel?d:null;if(!g)try{g=JSON.parse(localStorage.getItem('refs-estilo'))}catch{}if(g&&Array.isArray(g.sel))s={...base(),...g,...(g.clips?{}:{marca:'GNSYS'}),sel:g.sel.filter(k=>todo[k])};['tema','marca','no'].forEach(i=>$(i).value=s[i]);pinta()};
 ini();window.claude?.hot?.ready?.(d=>d?.sel&&ini(d));
+}</script><script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nor=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const tot=TODAS.reduce((a,c)=>a+c.s.length,0),ES={k:'Incluida en el kit',c:'Todavía no está en el kit: solo en la PC de Miguel',b:'Ya viene con Claude'};
+const WEBS=[['maxifoto','Maxifoto','maxifoto'],['felipe','Felipe Núñez #140','felipe140'],['albor','Albor','albor'],['espiga','La Espiga','espiga'],['bululu','Bululú','']];
+const vid={};let n=0;const sks=[...document.querySelectorAll('.sk')];ESTILOS.forEach(e=>e.skills.forEach(k=>{const el=sks[n++];if(!el)return;k.id.replace(/\(.*\)/,'').split('/').map(x=>x.trim()).forEach(x=>{const a={arcade:'arcade-motiongraphics','persa-shorts':'nextphase-persa-shorts','carousel-styles':'carousel-studio','faceless-videos-v2':'faceless-videos',minecraft:'minecraft-animation'}[x]||x;if(!vid[a]){el.id=el.id||'s-'+n;vid[a]=el.id}})}));
+let cat='W',q='';
+$('tot').textContent=`Son ${tot}, ordenadas por lo que quieres hacer. El prompt ya nombra la skill, así que solo tienes que pegarlo en Claude.`;
+const texto=k=>`Usa la skill ${k[0]}.\n\n${k[2]}`;
+const fila=k=>`<div class="fi"><div><h4>${esc(k[0])}</h4><p class="d">${esc(k[1])}</p></div><p class="pr">${esc(k[2])}<span class="es">${ES[k[3]]}${vid[k[0]]?` · <a href="#${vid[k[0]]}">Ver sus videos</a>`:''}</span></p><button data-s="${esc(k[0])}">Copiar prompt</button></div>`;
+const pinta=()=>{const b=nor(q.trim()),pal=b.split(/\s+/).filter(Boolean);
+$('cats').innerHTML=[['*','Todas'],...TODAS.map(c=>[c.c,c.t])].map(([c,t])=>`<button data-cat="${c}" aria-pressed="${!b&&cat===c}">${esc(t)}</button>`).join('');
+const g=TODAS.map(c=>({...c,s:c.s.filter(k=>b?pal.every(p=>nor(k.join(' ')+' '+c.t).includes(p)):cat==='*'||cat===c.c)})).filter(c=>c.s.length);
+$('lista').innerHTML=g.map(c=>`<div class="cat"><h3>${esc(c.t)}</h3><p>${esc(c.d)}</p>${c.c==='W'&&!b?`<div class="webs">${WEBS.map(w=>`<a href="https://${w[2]?w[2]+'.':''}xn--bulul-cva.tech" target="_blank" rel="noopener"><img src="w/${w[0]}.webp" alt="" loading="lazy">${w[1]}</a>`).join('')}</div>`:''}${c.s.map(fila).join('')}</div>`).join('')||'<p class="vacio">No encontré ninguna con esas palabras. Prueba con una sola, como «video» o «anuncio».</p>'};
+$('cats').addEventListener('click',e=>{const c=e.target.dataset.cat;if(c){cat=c;q='';$('bus').value='';pinta()}});
+$('bus').addEventListener('input',e=>{q=e.target.value;pinta()});
+$('lista').addEventListener('click',async e=>{const id=e.target.dataset.s;if(!id)return;const k=TODAS.flatMap(c=>c.s).find(k=>k[0]===id),t=texto(k);let ok=true;try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}
+e.target.textContent=ok?'Copiado':'No se copió';$('avt').textContent=ok?`Copiado el prompt de ${id}. Pégalo en Claude y cambia lo que va entre corchetes.`:'No se pudo copiar. Selecciona el texto y cópialo tú.';setTimeout(()=>e.target.textContent='Copiar prompt',1800)});
+$('nav').insertAdjacentHTML('afterbegin','<a href="#todas">Todas las skills</a>');pinta();
 }</script></body></html>
